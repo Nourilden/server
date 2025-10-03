@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fixly API Test</title>
+</head>
+<body>
+  <h1>🚀 Fixly API Server Test</h1>
+  <button id="testBtn">Send Test Request</button>
+  <pre id="output"></pre>
+
+  <script>
+    document.getElementById("testBtn").addEventListener("click", async () => {
+      const res = await fetch("/api/fix", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "google/gemma-3-27b-it:free",
+          messages: [{ role: "user", content: "Hello from Vercel!" }]
+        })
+      });
+
+      const data = await res.json();
+      document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+    });
+  </script>
+</body>
+</html>
